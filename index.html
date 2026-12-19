@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet Command Harness</title>
+  <meta name="description" content="A browser playground for the harness layer between an AI agent and a simulated robot fleet: tool validation, command dispatch with retries, and readable traces.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Fleet Command Harness</h1>
+      <p class="tagline">
+        A playground for the layer between an AI agent and a fleet of simulated ground robots.
+        Step through the agent's tool calls and watch each one get validated, dispatched, retried and traced.
+      </p>
+      <p class="inspired">Inspired by problems in natural-language robot fleet command. All data is made up.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <div class="column">
+      <section class="panel" aria-labelledby="mission-heading">
+        <h2 id="mission-heading"><span class="num">1</span> Mission</h2>
+        <label for="scenario-select" class="field-label">Operator instruction</label>
+        <select id="scenario-select"></select>
+        <p id="instruction" class="instruction"></p>
+        <div class="controls">
+          <button id="step-btn" class="primary" type="button">Step</button>
+          <button id="run-btn" type="button">Run all</button>
+          <button id="reset-btn" type="button">Reset</button>
+          <label class="inline-field">Retries
+            <select id="retries-select"></select>
+          </label>
+        </div>
+        <p id="summary" class="summary"></p>
+        <h3 class="subheading">Agent tool calls</h3>
+        <ol id="calls" class="calls"></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="fleet-heading">
+        <h2 id="fleet-heading"><span class="num">2</span> Fleet</h2>
+        <div id="map" class="map" role="img" aria-label="Grid map of the fleet. See the table below for details."></div>
+        <div class="table-scroll">
+          <table class="fleet">
+            <thead>
+              <tr><th>Robot</th><th>Cell</th><th>Battery</th><th>Status</th><th>Link</th></tr>
+            </thead>
+            <tbody id="fleet-body"></tbody>
+          </table>
+        </div>
+        <p class="hint">Change a robot's link or the retry count to see timeouts, retries and idempotency keys at work. Any change restarts the mission.</p>
+      </section>
+    </div>
+
+    <section class="panel trace-panel" aria-labelledby="trace-heading">
+      <h2 id="trace-heading"><span class="num">3</span> Trace</h2>
+      <div id="root-cause" class="root-cause" aria-live="polite"></div>
+      <div id="trace" class="trace"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/ssikder2/agent-tool-harness">Built by Shams Sikder with Claude Code</a>
+    </div>
+  </footer>
+</body>
+</html>
